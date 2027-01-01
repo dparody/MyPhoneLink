@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>MyPhoneLink</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-symbol" aria-hidden="true">⇄</span>
+        <div><strong>MyPhoneLink</strong></div>
+      </div>
+      <button class="nav active" data-view="overview" aria-current="page">
+        <i data-icon="home"></i>Overview
+      </button>
+      <button class="nav" data-view="gallery">
+        <i data-icon="gallery"></i>Gallery
+      </button>
+      <button class="nav" data-view="files">
+        <i data-icon="files"></i>Files
+      </button>
+      <button class="nav" data-view="apps"><i data-icon="apps"></i>Apps</button>
+      <div class="nav-rule"></div>
+      <button class="nav" data-view="messages">
+        <i data-icon="messages"></i>Messages
+      </button>
+      <button class="nav" data-view="calls">
+        <i data-icon="call"></i>Calls
+      </button>
+      <button class="nav" data-view="contacts">
+        <i data-icon="contacts"></i>Contacts
+      </button>
+      <div class="sidebar-bottom">
+        <div class="network">
+          <i data-icon="wifi"></i>
+          <div>
+            <b>Local Wi-Fi</b
+            ><small id="network-address">Checking network</small>
+          </div>
+        </div>
+        <button class="nav quiet" id="quit">
+          <i data-icon="power"></i>Quit MyPhoneLink
+        </button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <span>Workspace</span><span class="slash">/</span
+          ><strong id="location">Overview</strong>
+        </div>
+        <div class="top-actions">
+          <select id="phone-select" aria-label="Active phone">
+            <option>No linked phone</option>
+          </select>
+          <button class="primary" id="add-device">
+            <i data-icon="plus"></i>Add device
+          </button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="dialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close">
+          <i data-icon="close"></i>
+        </button>
+      </form>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div id="toasts" role="status" aria-live="polite"></div>
+  </body>
+</html>
